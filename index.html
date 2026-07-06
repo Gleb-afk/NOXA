@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07030b" />
+    <title>NOXA — Music You Can Feel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background" aria-hidden="true">
+      <div class="beam beam-left"></div>
+      <div class="beam beam-right"></div>
+      <div class="grid"></div>
+      <div class="scanlines"></div>
+    </div>
+
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="entry-overlay" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand magnetic" href="#home" aria-label="NOXA home">
+        <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">NOXA</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#home">Home</a>
+        <a href="#discover">Discover</a>
+        <a href="#genres">Genres</a>
+        <a href="#artists">Artists</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button magnetic" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+        </button>
+        <button class="profile-button magnetic" aria-label="Open profile">
+          LK
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-wave hero-wave-top" aria-hidden="true"></div>
+        <div class="hero-wave hero-wave-bottom" aria-hidden="true"></div>
+
+        <div class="hero-layout">
+          <div class="hero-copy reveal-now">
+            <div class="eyebrow">
+              <i></i><span>A new way to feel sound</span>
+            </div>
+            <h1>
+              <span>MUSIC</span>
+              <span class="outline">YOU CAN</span>
+              <span class="accent">FEEL</span>
+            </h1>
+            <p>
+              Immersive sound, personal playlists and a music player designed to
+              move with your rhythm.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button magnetic" id="enter-button">
+                <span>Start listening</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m8 5 11 7-11 7V5Z"></path>
+                </svg>
+              </button>
+              <button class="secondary-button magnetic" data-scroll="#genres">
+                Explore music
+              </button>
+            </div>
+            <div class="hero-stats">
+              <div><strong>90M+</strong><span>Tracks</span></div>
+              <div><strong>320K</strong><span>Artists</span></div>
+              <div><strong>24/7</strong><span>Your rhythm</span></div>
+            </div>
+          </div>
+
+          <div
+            class="record-stage reveal-now"
+            aria-label="Interactive audio core"
+          >
+            <div class="record-meta record-meta-left">
+              <strong>48.6</strong><span>kHz</span>
+            </div>
+            <div class="record-shadow"></div>
+            <div class="record-core" id="record-core">
+              <div class="record-glow"></div>
+              <div class="record-disc">
+                <div class="record-grooves"></div>
+                <div class="record-highlight"></div>
+                <div class="album-label cover-one" id="album-label">
+                  <div class="album-label-copy">
+                    <small>ASTRA VALE</small>
+                    <strong>AFTERLIGHT</strong>
+                  </div>
+                  <span class="album-spindle"></span>
+                </div>
+                <div class="vinyl-hole"></div>
+              </div>
+              <div class="spectrum-ring" id="spectrum-ring"></div>
+            </div>
+
+            <div class="record-caption">
+              <i></i>
+              <div>
+                <strong>Audio core</strong><span>Scroll into the sound</span>
+              </div>
+            </div>
+          </div>
+
+          <article class="now-playing reveal-now">
+            <div class="now-heading">
+              <span>Now playing</span
+              ><button aria-label="More options">•••</button>
+            </div>
+            <div class="now-cover cover-one" id="now-cover">
+              <div class="mini-wave">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <span>01</span>
+            </div>
+            <div class="now-info">
+              <div>
+                <h2 id="hero-title">Afterlight</h2>
+                <p id="hero-artist">Astra Vale</p>
+              </div>
+              <button class="like-button" aria-label="Add to favourites">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <div class="now-progress"><span id="hero-progress"></span></div>
+            <div class="now-time">
+              <span id="hero-current">0:27</span
+              ><span id="hero-duration">3:42</span>
+            </div>
+            <div class="now-controls">
+              <button aria-label="Shuffle">
+                <svg viewBox="0 0 24 24">
+                  <path d="M16 3h5v5"></path>
+                  <path d="m4 20 17-17"></path>
+                  <path d="M21 16v5h-5"></path>
+                  <path d="m15 15 6 6"></path>
+                  <path d="m4 4 5 5"></path>
+                </svg>
+              </button>
+              <button class="previous-track" aria-label="Previous track">
+                <svg viewBox="0 0 24 24">
+                  <path d="M19 20 9 12l10-8v16Z"></path>
+                  <path d="M5 19V5"></path>
+                </svg>
+              </button>
+              <button class="play-button js-play magnetic" aria-label="Play">
+                <svg class="play-icon" viewBox="0 0 24 24">
+                  <path d="m8 5 11 7-11 7V5Z"></path>
+                </svg>
+                <svg class="pause-icon" viewBox="0 0 24 24">
+                  <path d="M9 5H6v14h3V5ZM18 5h-3v14h3V5Z"></path>
+                </svg>
+              </button>
+              <button class="next-track" aria-label="Next track">
+                <svg viewBox="0 0 24 24">
+                  <path d="m5 4 10 8-10 8V4Z"></path>
+                  <path d="M19 5v14"></path>
+                </svg>
+              </button>
+              <button aria-label="Repeat">
+                <svg viewBox="0 0 24 24">
+                  <path d="m17 1 4 4-4 4"></path>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <path d="m7 23-4-4 4-4"></path>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="entry-message" aria-hidden="true">
+          <span>ENTER</span>
+          <strong>THE SOUND</strong>
+        </div>
+
+        <div class="scroll-hint">
+          <span>Scroll into the sound</span>
+          <div><i></i></div>
+        </div>
+      </section>
+
+      <div class="section-transition" aria-hidden="true"></div>
+
+      <section class="frequency-section" id="discover">
+        <div class="frequency-shell">
+          <div class="frequency-heading reveal">
+            <div class="frequency-heading-title">
+              <span class="frequency-kicker">Curated signals</span>
+
+              <h2>
+                Choose your
+                <span>frequency</span>
+              </h2>
+            </div>
+
+            <p>
+              Three moods shaped for different states of mind. Select a signal
+              and let the sound take over.
+            </p>
+          </div>
+
+          <div class="frequency-list">
+            <article
+              class="frequency-item frequency-item--midnight playlist-card reveal"
+              data-track="0"
+              tabindex="0"
+              aria-expanded="false"
+            >
+              <div class="frequency-visual" aria-hidden="true">
+                <span class="frequency-orbit frequency-orbit-one"></span>
+                <span class="frequency-orbit frequency-orbit-two"></span>
+                <span class="frequency-orbit frequency-orbit-three"></span>
+              </div>
+
+              <span class="frequency-index">01</span>
+
+              <div class="frequency-copy">
+                <span class="frequency-label">Night signal</span>
+                <h3>After Midnight</h3>
+                <p>Neon lights and deep electronic bass</p>
+              </div>
+
+              <div class="frequency-wave" aria-hidden="true">
+                <i style="--h: 16px; --d: -0.1s"></i>
+                <i style="--h: 28px; --d: -0.5s"></i>
+                <i style="--h: 42px; --d: -0.3s"></i>
+                <i style="--h: 24px; --d: -0.8s"></i>
+                <i style="--h: 52px; --d: -0.4s"></i>
+                <i style="--h: 34px; --d: -0.7s"></i>
+                <i style="--h: 18px; --d: -0.2s"></i>
+                <i style="--h: 44px; --d: -0.6s"></i>
+                <i style="--h: 58px; --d: -0.9s"></i>
+                <i style="--h: 30px; --d: -0.4s"></i>
+                <i style="--h: 48px; --d: -0.1s"></i>
+                <i style="--h: 22px; --d: -0.7s"></i>
+                <i style="--h: 38px; --d: -0.3s"></i>
+                <i style="--h: 54px; --d: -0.8s"></i>
+                <i style="--h: 26px; --d: -0.5s"></i>
+                <i style="--h: 46px; --d: -0.2s"></i>
+                <i style="--h: 32px; --d: -0.6s"></i>
+                <i style="--h: 18px; --d: -0.9s"></i>
+              </div>
+
+              <div class="frequency-meta">
+                <span>24 tracks</span>
+              </div>
+
+              <div class="frequency-deck">
+                <div class="frequency-vinyl">
+                  <div class="frequency-vinyl-disc">
+                    <div class="frequency-vinyl-grooves"></div>
+                    <div class="frequency-vinyl-shine"></div>
+                    <button
+                      class="frequency-center-play playlist-play"
+                      type="button"
+                      aria-label="Play After Midnight"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7z"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="frequency-tonearm"><i></i><span></span></div>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="frequency-item frequency-item--energy playlist-card reveal"
+              data-track="1"
+              tabindex="0"
+              aria-expanded="false"
+            >
+              <div class="frequency-visual" aria-hidden="true">
+                <span class="frequency-orbit frequency-orbit-one"></span>
+                <span class="frequency-orbit frequency-orbit-two"></span>
+                <span class="frequency-orbit frequency-orbit-three"></span>
+              </div>
+
+              <span class="frequency-index">02</span>
+
+              <div class="frequency-copy">
+                <span class="frequency-label">Motion signal</span>
+                <h3>Neon Energy</h3>
+                <p>Fast rhythm for forward motion</p>
+              </div>
+
+              <div class="frequency-wave" aria-hidden="true">
+                <i style="--h: 22px; --d: -0.3s"></i>
+                <i style="--h: 50px; --d: -0.8s"></i>
+                <i style="--h: 30px; --d: -0.1s"></i>
+                <i style="--h: 58px; --d: -0.6s"></i>
+                <i style="--h: 38px; --d: -0.4s"></i>
+                <i style="--h: 62px; --d: -0.9s"></i>
+                <i style="--h: 28px; --d: -0.2s"></i>
+                <i style="--h: 54px; --d: -0.7s"></i>
+                <i style="--h: 36px; --d: -0.5s"></i>
+                <i style="--h: 66px; --d: -0.1s"></i>
+                <i style="--h: 42px; --d: -0.8s"></i>
+                <i style="--h: 26px; --d: -0.4s"></i>
+                <i style="--h: 56px; --d: -0.6s"></i>
+                <i style="--h: 34px; --d: -0.2s"></i>
+                <i style="--h: 60px; --d: -0.9s"></i>
+                <i style="--h: 40px; --d: -0.3s"></i>
+                <i style="--h: 52px; --d: -0.7s"></i>
+                <i style="--h: 24px; --d: -0.5s"></i>
+              </div>
+
+              <div class="frequency-meta">
+                <span>32 tracks</span>
+              </div>
+
+              <div class="frequency-deck">
+                <div class="frequency-vinyl">
+                  <div class="frequency-vinyl-disc">
+                    <div class="frequency-vinyl-grooves"></div>
+                    <div class="frequency-vinyl-shine"></div>
+                    <button
+                      class="frequency-center-play playlist-play"
+                      type="button"
+                      aria-label="Play Neon Energy"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7z"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="frequency-tonearm"><i></i><span></span></div>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="frequency-item frequency-item--focus playlist-card reveal"
+              data-track="2"
+              tabindex="0"
+              aria-expanded="false"
+            >
+              <div class="frequency-visual" aria-hidden="true">
+                <span class="frequency-orbit frequency-orbit-one"></span>
+                <span class="frequency-orbit frequency-orbit-two"></span>
+                <span class="frequency-orbit frequency-orbit-three"></span>
+              </div>
+
+              <span class="frequency-index">03</span>
+
+              <div class="frequency-copy">
+                <span class="frequency-label">Focus signal</span>
+                <h3>Deep Focus</h3>
+                <p>Clarity without the noise</p>
+              </div>
+
+              <div class="frequency-wave" aria-hidden="true">
+                <i style="--h: 14px; --d: -0.2s"></i>
+                <i style="--h: 24px; --d: -0.7s"></i>
+                <i style="--h: 34px; --d: -0.4s"></i>
+                <i style="--h: 20px; --d: -0.9s"></i>
+                <i style="--h: 42px; --d: -0.3s"></i>
+                <i style="--h: 28px; --d: -0.6s"></i>
+                <i style="--h: 18px; --d: -0.1s"></i>
+                <i style="--h: 38px; --d: -0.8s"></i>
+                <i style="--h: 26px; --d: -0.5s"></i>
+                <i style="--h: 46px; --d: -0.2s"></i>
+                <i style="--h: 30px; --d: -0.7s"></i>
+                <i style="--h: 16px; --d: -0.4s"></i>
+                <i style="--h: 40px; --d: -0.9s"></i>
+                <i style="--h: 22px; --d: -0.3s"></i>
+                <i style="--h: 36px; --d: -0.6s"></i>
+                <i style="--h: 26px; --d: -0.1s"></i>
+                <i style="--h: 32px; --d: -0.8s"></i>
+                <i style="--h: 14px; --d: -0.5s"></i>
+              </div>
+
+              <div class="frequency-meta">
+                <span>18 tracks</span>
+              </div>
+
+              <div class="frequency-deck">
+                <div class="frequency-vinyl">
+                  <div class="frequency-vinyl-disc">
+                    <div class="frequency-vinyl-grooves"></div>
+                    <div class="frequency-vinyl-shine"></div>
+                    <button
+                      class="frequency-center-play playlist-play"
+                      type="button"
+                      aria-label="Play Deep Focus"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7z"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="frequency-tonearm"><i></i><span></span></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="frequency-footer reveal">
+            <span>Adaptive playlists for every state of mind</span>
+            <span>NOXA / Curated 2026</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section genres" id="genres">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow"><i></i><span>Choose your frequency</span></div>
+            <h2>MUSIC FOR<span>EVERY SIGNAL</span></h2>
+          </div>
+        </div>
+
+        <div class="genre-grid">
+          <article class="genre-card genre-one reveal">
+            <div class="genre-bars"></div>
+            <div>
+              <span>01</span>
+              <h3>Electronic</h3>
+              <p>12 480 tracks</p>
+            </div>
+          </article>
+          <article class="genre-card genre-two reveal">
+            <div class="genre-bars"></div>
+            <div>
+              <span>02</span>
+              <h3>Ambient</h3>
+              <p>8 910 tracks</p>
+            </div>
+          </article>
+          <article class="genre-card genre-three reveal">
+            <div class="genre-bars"></div>
+            <div>
+              <span>03</span>
+              <h3>Alternative</h3>
+              <p>16 730 tracks</p>
+            </div>
+          </article>
+          <article class="genre-card genre-four reveal">
+            <div class="genre-bars"></div>
+            <div>
+              <span>04</span>
+              <h3>Hip-Hop</h3>
+              <p>21 540 tracks</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section artist" id="artists">
+        <div class="artist-visual reveal">
+          <div class="artist-light"></div>
+          <div class="artist-eq" id="artist-eq"></div>
+          <div class="artist-person"><i></i><span></span><b></b></div>
+          <div class="artist-word">ASTRA<span>VALE</span></div>
+        </div>
+
+        <div class="artist-copy reveal">
+          <div class="eyebrow"><i></i><span>Artist of the week</span></div>
+          <h2>ASTRA<span>VALE</span></h2>
+          <p>
+            Electronic melancholy, weightless vocals and music that sounds like
+            a city after midnight.
+          </p>
+          <button class="primary-button magnetic js-play">
+            <span>Listen to artist</span>
+            <svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"></path></svg>
+          </button>
+        </div>
+
+        <div class="artist-tracks reveal">
+          <button class="artist-track active" data-track="0">
+            <span>01</span>
+            <div><strong>Afterlight</strong><small>Astra Vale</small></div>
+            <em><i></i><i></i><i></i><i></i><i></i></em><time>3:42</time>
+          </button>
+          <button class="artist-track" data-track="1">
+            <span>02</span>
+            <div><strong>Velvet Static</strong><small>Astra Vale</small></div>
+            <em><i></i><i></i><i></i><i></i><i></i></em><time>4:06</time>
+          </button>
+          <button class="artist-track" data-track="2">
+            <span>03</span>
+            <div><strong>Slow Gravity</strong><small>Astra Vale</small></div>
+            <em><i></i><i></i><i></i><i></i><i></i></em><time>3:18</time>
+          </button>
+        </div>
+      </section>
+
+      <section class="section trending">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow"><i></i><span>Trending now</span></div>
+            <h2>THE SOUND<span>OF TODAY</span></h2>
+          </div>
+        </div>
+
+        <div class="track-list reveal">
+          <button class="track-row active" data-track="0">
+            <span class="row-index"><i></i>01</span
+            ><span class="row-cover cover-one"></span
+            ><span class="row-main"
+              ><strong>Afterlight</strong><small>Astra Vale</small></span
+            ><span class="row-album">Night Architecture</span
+            ><span class="row-wave"><i></i><i></i><i></i><i></i><i></i></span
+            ><time>3:42</time><span class="row-more">•••</span>
+          </button>
+          <button class="track-row" data-track="1">
+            <span class="row-index"><i></i>02</span
+            ><span class="row-cover cover-two"></span
+            ><span class="row-main"
+              ><strong>Velvet Static</strong><small>Astra Vale</small></span
+            ><span class="row-album">Night Architecture</span
+            ><span class="row-wave"><i></i><i></i><i></i><i></i><i></i></span
+            ><time>4:06</time><span class="row-more">•••</span>
+          </button>
+          <button class="track-row" data-track="2">
+            <span class="row-index"><i></i>03</span
+            ><span class="row-cover cover-three"></span
+            ><span class="row-main"
+              ><strong>Slow Gravity</strong><small>Astra Vale</small></span
+            ><span class="row-album">Signal Bloom</span
+            ><span class="row-wave"><i></i><i></i><i></i><i></i><i></i></span
+            ><time>3:18</time><span class="row-more">•••</span>
+          </button>
+          <button class="track-row" data-track="3">
+            <span class="row-index"><i></i>04</span
+            ><span class="row-cover cover-four"></span
+            ><span class="row-main"
+              ><strong>Glass Pulse</strong><small>Oro Nova</small></span
+            ><span class="row-album">Soft Machines</span
+            ><span class="row-wave"><i></i><i></i><i></i><i></i><i></i></span
+            ><time>2:54</time><span class="row-more">•••</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="#home"
+        ><span class="brand-mark"><i></i><i></i><i></i><i></i></span
+        ><span class="brand-name">NOXA</span></a
+      >
+      <p>Music that moves with you.</p>
+      <span>Interactive music experience · 2026</span>
+    </footer>
+
+    <aside class="player-bar" id="player-bar">
+      <div class="player-track-info">
+        <div class="player-cover cover-one" id="player-cover"></div>
+        <div>
+          <strong id="player-title">Afterlight</strong
+          ><span id="player-artist">Astra Vale</span>
+        </div>
+        <button class="like-button" aria-label="Add to favourites">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"
+            ></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="player-center">
+        <div class="player-controls">
+          <button class="previous-track" aria-label="Previous track">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 20 9 12l10-8v16Z"></path>
+              <path d="M5 19V5"></path>
+            </svg>
+          </button>
+          <button class="player-play js-play" aria-label="Play">
+            <svg class="play-icon" viewBox="0 0 24 24">
+              <path d="m8 5 11 7-11 7V5Z"></path></svg
+            ><svg class="pause-icon" viewBox="0 0 24 24">
+              <path d="M9 5H6v14h3V5ZM18 5h-3v14h3V5Z"></path>
+            </svg>
+          </button>
+          <button class="next-track" aria-label="Next track">
+            <svg viewBox="0 0 24 24">
+              <path d="m5 4 10 8-10 8V4Z"></path>
+              <path d="M19 5v14"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="player-progress-row">
+          <span id="player-current">0:27</span>
+          <div class="player-progress" id="player-progress">
+            <span id="player-progress-fill"></span
+            ><i id="player-progress-thumb"></i>
+          </div>
+          <span id="player-duration">3:42</span>
+        </div>
+      </div>
+
+      <div class="player-tools">
+        <button aria-label="Queue">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h10M4 18h16"></path>
+          </svg>
+        </button>
+        <button aria-label="Devices">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+            <path d="M8 20h8M12 16v4"></path>
+          </svg>
+        </button>
+        <button aria-label="Volume">
+          <svg viewBox="0 0 24 24">
+            <path d="M11 5 6 9H2v6h4l5 4V5Z"></path>
+            <path d="M15 9.5a4 4 0 0 1 0 5M18 7a7 7 0 0 1 0 10"></path>
+          </svg>
+        </button>
+        <div class="volume"><span></span></div>
+      </div>
+    </aside>
+
+    <script src="script.js"></script>
+  </body>
+</html>
